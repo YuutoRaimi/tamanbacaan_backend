@@ -61,13 +61,17 @@ app.use((err, req, res, next) => {
   res.status(err.status || 500).json({ 
     success: false,
     message: 'Something went wrong!',
-    error: process.env.NODE_ENV === 'development' ? err.message :  'Internal server error'
+    error: process.env.NODE_ENV === 'development' ? err.message : 'Internal server error'
   });
 });
 
-const PORT = process. env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
-  console.log(`📡 API Base:  http://localhost:${PORT}/api`);
-  console.log(`📋 Health check: http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running on http://localhost:${PORT}`);
+    console.log(`📡 API Base: http://localhost:${PORT}/api`);
+    console.log(`📋 Health check: http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
